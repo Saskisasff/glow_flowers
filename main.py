@@ -1,5 +1,6 @@
 import turtle
 from random import *
+import sys
 
 t = turtle.Turtle()
 t.screen.bgcolor('green')
@@ -33,13 +34,15 @@ def create_flower(x, y, ln, color):
     pixel(x, y, color)
     
 
-
-# create_flower(0, 0, 5, '#ff0000')
-# create_flower(-100, 0, 3, "#ee00ff")
-# create_flower(100, -20, 9, "#00c8ff")
-# create_flower(-100, 0, 1, "#3b2342")
-
-
-for _ in range(50):
-    create_flower(randint(-400, 400), randint(-350, 350), randint(2, 10), '#ff0000')
-turtle.done()
+while True:
+    # print('1.Grow flower - 1\n2.Exit - 0\n->: ')
+    answer = input('1.Grow flower - 1\n2.Exit - 0\n->: ')
+    if answer == '1':
+        xandy = input('Write the coordinates of the flower separated by a space.\n->: ')
+        xandy_2 = xandy.split()
+        ln = input('Write down the growth of the flower.\n->: ')
+        color = input('Write the color of the flower in words or HEX.\n->: ')
+        create_flower(int(xandy_2[0]), int(xandy_2[1]), int(ln), color)
+    if answer == '0':
+        sys.exit()
+        
